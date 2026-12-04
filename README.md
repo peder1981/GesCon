@@ -6,7 +6,7 @@ cobranças com boleto (Itaú e Bradesco), portal do condômino, mala direta,
 relatórios, contabilidade em partida dobrada e auditoria. Vários condomínios
 numa instalação, cada um com os dados separados.
 
-Escrito em X-Polio e executado pelo [AdvPP](https://github.com/peder1981/AdvPP)
+Escrito em X-Polio e executado pelo [X-Polio](https://github.com/peder1981/X-Polio)
 (compilador e máquina virtual open-source). A interface é web, com
 componentes X-Polio: abre no navegador, no computador do escritório ou num
 servidor.
@@ -59,8 +59,8 @@ Passo a passo de todas as telas, com capturas anotadas: [Manual do usuário](MAN
 
 ## Desenvolvimento
 
-Requer o [`advplc`](https://github.com/peder1981/AdvPP) na versão fixada em
-[`ADVPP_VERSION`](ADVPP_VERSION) (hoje **v4.8.7**; a CI, o release e o deploy
+Requer o [`advplc`](https://github.com/peder1981/X-Polio) na versão fixada em
+[`X-Polio_VERSION`](X-Polio_VERSION) (hoje **v4.8.7**; a CI, o release e o deploy
 leem esse arquivo) e `sqlite3`.
 
 ```bash
@@ -71,7 +71,7 @@ scripts/check.sh                               # sintaxe, alcance, isolamento po
 packaging/build-package.sh 1.3.0               # pacotes e instalador em packaging/dist/
 ```
 
-O GesCon usa do AdvPP 4.8.x: componentes X-Polio (`PoApp`), `.And.`/`.Or.` com
+O GesCon usa do X-Polio 4.8.x: componentes X-Polio (`PoApp`), `.And.`/`.Or.` com
 curto-circuito, conta de datas, `Transform` com picture `@E`, `UUIDRandom`,
 `Argon2id`, `UPDATE ... RETURNING` via `TCSqlQuery` e, do 4.8.6, erro de SQL
 devolvido ao programa (`TCSqlExec` = `.F.` + `TCSqlError()`) e, do 4.8.7,
