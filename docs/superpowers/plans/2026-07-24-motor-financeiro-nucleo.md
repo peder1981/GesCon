@@ -11,8 +11,8 @@
 ## Global Constraints
 
 - Notação húngara obrigatória em todo identificador X-Polio (c=character, n=numeric, l=logical, a=array, o=object, d=date).
-- Tabelas: alias 2-3 chars; campos: prefixo da tabela + `_` + nome (convenção ex.: `UNI_CODIGO`).
-- Toda tabela usa exclusão lógica estilo: colunas `R_E_C_N_O_`, `D_E_L_E_T_`, `R_E_C_D_E_L_` (mesma convenção do AdvEditor).
+- Tabelas: alias 2-3 chars; campos: prefixo da tabela + `_` + nome (convenção de ERP, ex.: `UNI_CODIGO`).
+- Toda tabela usa exclusão lógica estilo ERP: colunas `R_E_C_N_O_`, `D_E_L_E_T_`, `R_E_C_D_E_L_` (mesma convenção do AdvEditor).
 - `User Function` (nunca `Function` puro) para toda rotina de negócio do GesCon.
 - `IIf()` proibido — usar `If/Else/EndIf`.
 - Fechamento mensal nunca recalcula/reescreve uma `Cobrança` já gerada — trava contra fechar a mesma competência duas vezes.
@@ -651,7 +651,7 @@ import (
 // do servidor SMTP, setados via métodos antes de Send() (mesmo estilo de
 // configuração por método já usado em WSRestServer/MCPServer neste
 // projeto, em vez de emular a API por-propriedade do TMailMessage real do
-//). Envio via net/smtp da stdlib — sem CGO, sem dependência
+// ERP de referência). Envio via net/smtp da stdlib — sem CGO, sem dependência
 // externa, mesmo padrão do resto do AdvPP.
 type mailState struct {
 	from    string
@@ -903,7 +903,7 @@ Expected: `advplc v1.22.0` (ou a versão local buildada, mesmo se a release do G
 - [ ] **Step 1: Escrever `schema.sql`**
 
 ```sql
--- GesCon — schema v1. Convenção de exclusão lógica estilo
+-- GesCon — schema v1. Convenção de exclusão lógica estilo ERP
 -- (R_E_C_N_O_/D_E_L_E_T_/R_E_C_D_E_L_), mesma que o AdvEditor usa.
 
 CREATE TABLE IF NOT EXISTS CON (

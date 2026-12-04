@@ -75,13 +75,13 @@ GesCon/
 
 ### Banco de dados
 - **SQLite** — arquivo único `~/.advpp/ADVPP.db` (compartilhado com outras ferramentas AdvPP)
-- Convenção de exclusão lógica estilo: `D_E_L_E_T_` (soft-delete), `R_E_C_D_E_L_` (timestamp)
+- Convenção de exclusão lógica estilo ERP: `D_E_L_E_T_` (soft-delete), `R_E_C_D_E_L_` (timestamp)
 - Suporte a SX3 (metadados de coluna) para renderização no FWMBrowse
 
 ### UI — duas formas, mesmo código
 - **Web**: `advplc serve` — FWMBrowse renderizado como X-Polio/Angular no navegador (http://localhost:8080)
 - **Desktop**: `advplc build` — Executável nativo (Fyne), sem servidor. Mesmo bytecode compilado embutido no binário.
-- Navegação: FWMenuSelect, FWGetText (capacidades próprias do AdvPP, não existem real)
+- Navegação: FWMenuSelect, FWGetText (capacidades próprias do AdvPP, não existem no ERP de referência)
 - Tema visual: Azul-petróleo (não o roxo padrão do X-Polio/Fyne)
 - Segurança: Senha mascarada (3º argumento `bIsPassword=.T.` de FWGetText), armazenada como hash SHA-256 (FWHash), nunca em texto puro
 

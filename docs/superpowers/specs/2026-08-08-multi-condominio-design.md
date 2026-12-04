@@ -1,4 +1,4 @@
-# Design: Multi-condomínio no GesCon (via FILIAL, estilo)
+# Design: Multi-condomínio no GesCon (via FILIAL, estilo ERP)
 
 **Data:** 2026-08-08
 **Escopo:** Um banco único atendendo vários condomínios, com isolamento garantido no motor
@@ -25,7 +25,7 @@ Isso significa que **parte deste trabalho é no motor AdvPP** (outro repositóri
 | Aspecto | Decisão | Motivo |
 |---|---|---|
 | **Arquitetura de banco** | Único, com coluna `FILIAL` por tabela | AdvPP não troca de banco em runtime — descoberto testando o VM (`SetDBFactory` roda uma vez, antes do `Run()`) |
-| **Formato da chave** | 6 chars: `GG`+`UU`+`FF`, convenção | Pedido explícito — deixa a estrutura pronta pra hierarquia futura (regional/administradora) sem novo schema |
+| **Formato da chave** | 6 chars: `GG`+`UU`+`FF`, convenção de ERP | Pedido explícito — deixa a estrutura pronta pra hierarquia futura (regional/administradora) sem novo schema |
 | **Escopo do super admin** | Vê/opera todos os condomínios, sem filtro | Um único login pra quem administra a carteira toda |
 | **Escopo do síndico** | 1+ condomínios, via tabela de vínculo | Site real: um síndico pode responder por mais de um prédio |
 | **Nível de compartilhamento** | Todas as 22 tabelas em nível 6 (100% exclusivas) | Decisão explícita do usuário — nenhuma tabela do GesCon hoje deve ser compartilhada entre condomínios |

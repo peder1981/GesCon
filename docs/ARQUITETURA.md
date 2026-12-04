@@ -85,7 +85,7 @@ confere com os exemplos numéricos dos manuais.
 ## Modelo de dados
 
 18 tabelas (11 operacionais + 7 contábeis), todas com a convenção de
-exclusão lógica estilo (`R_E_C_N_O_`/`D_E_L_E_T_`/`R_E_C_D_E_L_`) —
+exclusão lógica estilo ERP (`R_E_C_N_O_`/`D_E_L_E_T_`/`R_E_C_D_E_L_`) —
 ver `schema.sql` para o DDL completo.
 
 | Tabela | Campos de negócio | Papel |

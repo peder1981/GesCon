@@ -244,7 +244,7 @@ End Function
 2. **Privacidade:** Cada condômino vê apenas suas unidades
 3. **Avisos:** Apenas admin posta (via menu)
 4. **Snapshots:** Gerados 100% no fechamento (sem cache intermediário)
-5. **Soft-delete:** Todas as tabelas seguem padrão (D_E_L_E_T_, R_E_C_D_E_L_)
+5. **Soft-delete:** Todas as tabelas seguem o padrão de ERP (D_E_L_E_T_, R_E_C_D_E_L_)
 
 ---
 

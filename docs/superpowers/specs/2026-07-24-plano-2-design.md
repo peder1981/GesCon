@@ -41,7 +41,7 @@ CREATE TABLE GCT_TOKEN (
 );
 ```
 
-Metadados SX3 pros 5 campos de negócio + padrão.
+Metadados SX3 pros 5 campos de negócio + padrão de ERP.
 
 ### Tabela RPT_COND_COBRANCAS
 
@@ -187,7 +187,7 @@ CREATE TABLE CFG_BOLETO (
 );
 ```
 
-A tabela tem UMA linha (registro com R_E_C_N_O_=1), estilo MV configuráveis.
+A tabela tem UMA linha (registro com R_E_C_N_O_=1), estilo de parâmetros MV configuráveis.
 
 Metadados SX3 pros 5 campos.
 

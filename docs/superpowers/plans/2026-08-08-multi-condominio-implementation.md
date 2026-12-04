@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Fazer o GesCon administrar vários condomínios num banco único, usando a coluna `FILIAL` (6 chars, convenção) e as natives `RpcSetEnv`/`FWxFilial` do AdvPP — schema, login/sessão, cadastro de condomínios, e toda query manual do app filtrada.
+**Goal:** Fazer o GesCon administrar vários condomínios num banco único, usando a coluna `FILIAL` (6 chars, convenção de ERP) e as natives `RpcSetEnv`/`FWxFilial` do AdvPP — schema, login/sessão, cadastro de condomínios, e toda query manual do app filtrada.
 
 **Architecture:** Coluna `FILIAL` em 22 das 24 tabelas + tabela nova `COND` (cadastro de condomínios) + `USR_COND` (vínculo síndico↔condomínio). Sessão grava a filial ativa via `RpcSetEnv`; toda query manual lê de volta via `FWxFilial(cAlias)`. Telas `FWMBrowse` puras (Unidades, Condôminos, Despesas, Plano de Contas, Repartição) não precisam de nenhuma mudança de código — o auto-filtro já vem do AdvPP (plano irmão, pré-requisito).
 

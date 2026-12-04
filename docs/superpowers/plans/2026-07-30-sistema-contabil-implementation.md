@@ -14,7 +14,7 @@
 - **Scope:** Essential and minimal — no hierarchical chart, no prescriptions, no parallel exercises
 - **Naming:** Hungarian notation (c=char, n=numeric, l=logical, a=array, o=object)
 - **DB Naming:** Table = 3-letter uppercase (LAN, RAT, PLA, REP, EXE, AUD); Fields = TABLE_NAME format (LAN_VALOR, PLA_CODIGO)
-- **Soft-delete:** All tables follow pattern (D_E_L_E_T_, R_E_C_D_E_L_)
+- **Soft-delete:** All tables follow the standard pattern (D_E_L_E_T_, R_E_C_D_E_L_)
 - **Encoding:** CP-1252 (Windows-1252) for all `.prw` files
 - **Tests:** End-to-end via `advplc run` (no mocks, real SQLite DB)
 - **One exercise at a time:** EXE_ATIVO = 1 constraint enforced in all functions

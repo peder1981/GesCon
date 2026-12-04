@@ -57,7 +57,7 @@ justificativa, não como descrição do que existe hoje. Ver
 
 **Banco de dados**: SQLite via a camada de DB já compartilhada do AdvPP.
 Tabelas criadas por DDL simples na inicialização, seguindo a mesma convenção
-de exclusão lógica estilo que o AdvEditor já usa (`R_E_C_N_O_`,
+de exclusão lógica estilo ERP que o AdvEditor já usa (`R_E_C_N_O_`,
 `D_E_L_E_T_`, `R_E_C_D_E_L_`) — o mesmo arquivo `.db` pode ser aberto no
 AdvEditor para inspeção/administração manual se necessário.
 

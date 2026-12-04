@@ -63,7 +63,7 @@ GesCon descobriu e motivou melhorias no AdvPP:
 3. **FWMenuSelect/FWGetText** — menu de navegação e entrada de texto (v1.23.0+)
 4. **FWHash** — hash SHA-256 (v1.23.5+)
 
-Estas capacidades não existem real — são motivadas por GesCon.
+Estas capacidades não existem no ERP de referência — são motivadas por GesCon.
 
 ## Observações para publicação
 

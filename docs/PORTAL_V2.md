@@ -25,7 +25,7 @@ All data is **snapshot-based**: generated once during month-end closing (`GcFech
 
 ### 2.1 Data Model
 
-Three main tables store Portal v2 data, all with soft-delete support (pattern):
+Three main tables store Portal v2 data, all with soft-delete support (ERP-style pattern):
 
 | Table | Purpose | Refresh | Scope |
 |-------|---------|---------|-------|

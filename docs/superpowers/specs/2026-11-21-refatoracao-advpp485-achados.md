@@ -56,7 +56,7 @@ voltar uma mensagem, e `BEGIN;...COMMIT;` num `TCSqlExec` deixa a
 transação aberta se um comando do meio falha. Contorno usado aqui:
 gravação em um único comando (atômico no SQLite). Correção proposta no
 AdvPP (`pkg/vm/natives.go`, `TCSQLEXEC`): devolver negativo e expor
-`TCSqlError()`, como.
+`TCSqlError()`, como o ERP de referência.
 
 ## Projeto 2 — login (concluído: `src/seguranca.prw`, `tests/seguranca_test.prw`)
 
