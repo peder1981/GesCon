@@ -21,6 +21,12 @@ User Function GcAuthPortalToken(cToken)
         Return .F.
     EndIf
 
+    // Camada pos-quantica primeiro: assinatura ML-DSA adulterada morre
+    // sem I/O de banco (modo via GESCON_PQ_MODE, ver GcTokenPQValido).
+    If !GcTokenPQValido(cToken)
+        Return .F.
+    EndIf
+
     // Consome o token num único comando: o UPDATE só marca USADO = 1 se o
     // token ainda está válido e não usado, e devolve a linha consumida.
     // Antes era SELECT e depois UPDATE: dois acessos simultâneos passavam

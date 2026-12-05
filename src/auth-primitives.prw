@@ -42,6 +42,14 @@ User Function GcValidarToken(cToken as character) as object
         Return oToken
     EndIf
 
+    // Camada pos-quantica primeiro: assinatura ML-DSA adulterada morre
+    // sem I/O de banco (modo via GESCON_PQ_MODE, ver GcTokenPQValido).
+    If !GcTokenPQValido(cToken)
+        oToken:ativo := .F.
+        oToken:expirado := .T.
+        Return oToken
+    EndIf
+
     // Sem filtro de FILIAL: TOKEN e' PRIMARY KEY (globalmente unico), e um
     // token gerado antes desta migracao tem FILIAL=''/NULL -- a mesma razao
     // pela qual src/portal.prw::GcAuthPortalToken usa LEFT JOIN, nao INNER.
@@ -206,3 +214,56 @@ Return SToD(cAno + cMes + cDia)
 Static Function GcDataHoraIso(dData as date) as character
     Local cDtos := DtoS(dData)
 Return SubStr(cDtos, 1, 4) + "-" + SubStr(cDtos, 5, 2) + "-" + SubStr(cDtos, 7, 2) + " " + Left(Time(), 8)
+
+/*/{Protheus.doc} GcPQMode
+    Modo pos-quantico de tokens: "off" | "hybrid" | "enforce" via
+    GESCON_PQ_MODE. Default "off": comportamento identico ao legado
+    (nenhum native PQC* e' chamado -- seguro com advplc < 5.1.0).
+    "hybrid" emite assinado e aceita legado; "enforce" exige assinatura
+    valida. Requer GESCON_SVC_PQ_PASS no ambiente do processo.
+    @type User Function
+    @return cMode, character
+*/
+User Function GcPQMode() as character
+    Local cMode := Lower(AllTrim(GetEnv("GESCON_PQ_MODE"))) as character
+    If cMode != "hybrid" .And. cMode != "enforce"
+        cMode := "off"
+    EndIf
+Return cMode
+
+/*/{Protheus.doc} GcTokenPQValido
+    Camada pos-quantica de validacao de token, chamada pelos pontos de
+    autenticacao ANTES do SQL em GCT_TOKEN: token com assinatura
+    adulterada morre aqui, sem I/O de banco.
+    Regras: off -> sempre .T.; hybrid -> "base.sig" exige PQCVerify,
+    token sem "." passa; enforce -> exige "base.sig" valido.
+    @type User Function
+    @param cToken, character, token recebido do cliente
+    @return lOk, logical
+*/
+User Function GcTokenPQValido(cToken as character) as logical
+    Local cTok as character
+    Local cMode as character
+    Local nDot as number
+    Local cBase as character
+    Local cSig as character
+
+    If ValType(cToken) != "C" .Or. Empty(AllTrim(cToken))
+        Return .F.
+    EndIf
+    cTok := AllTrim(cToken)
+    cMode := GcPQMode()
+    If cMode == "off"
+        Return .T.
+    EndIf
+
+    nDot := At(".", cTok)
+    If nDot == 0
+        Return (cMode == "hybrid")
+    EndIf
+    cBase := SubStr(cTok, 1, nDot - 1)
+    cSig := SubStr(cTok, nDot + 1)
+    If Len(cBase) != 64 .Or. Empty(cSig)
+        Return .F.
+    EndIf
+Return PQCVerify("gescon-svc", cBase, cSig)

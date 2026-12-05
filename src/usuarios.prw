@@ -17,8 +17,21 @@
 User Function GcGerarTokenId()
     Local cU1 := StrTran(UUIDRandom(), "-", "") as character
     Local cU2 := StrTran(UUIDRandom(), "-", "") as character
+    Local cBase := ""
+    Local cSig := ""
 
     If Len(cU1) != 32 .Or. Len(cU2) != 32 .Or. cU1 == cU2
         Return ""
     EndIf
-Return Lower(cU1 + cU2)
+    cBase := Lower(cU1 + cU2)
+
+    // Pos-quantico: "base.sig" (ML-DSA-65, chave gescon-svc) quando
+    // GESCON_PQ_MODE != off -- ver GcTokenPQValido em auth-primitives.
+    If GcPQMode() != "off"
+        cSig := PQCSign("gescon-svc", cBase)
+        If cSig != ""
+            Return cBase + "." + cSig
+        EndIf
+        ConOut("GcGerarTokenId: PQCSign falhou - emitindo token sem assinatura")
+    EndIf
+Return cBase
