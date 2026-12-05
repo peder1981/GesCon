@@ -45,7 +45,7 @@ fi
 # release. Pacote advpp-cli: binário estático, sem a GUI -- o pacote completo
 # exige GLIBC 2.38 e a LXC é Debian 12 (GLIBC 2.36).
 ADVPP_VERSION="$(tr -d ' \n\r' < /opt/gescon/ADVPP_VERSION)"
-echo "[3/7] Instalando AdvPP v${ADVPP_VERSION} (advpp-cli)..."
+echo "[3/7] Instalando X-Polio v${ADVPP_VERSION} (x-polio-cli)..."
 ARCH=$(uname -m)
 
 case "$ARCH" in
@@ -54,11 +54,20 @@ case "$ARCH" in
     *)       echo "ERRO: Arquitetura $ARCH não suportada"; exit 1 ;;
 esac
 
-RELEASE_URL="https://github.com/peder1981/AdvPP/releases/download/v${ADVPP_VERSION}/advpp-cli-${ADVPP_VERSION}-${ADVPP_ARCH}.tar.gz"
-echo "Baixando: $RELEASE_URL"
+ARQ="x-polio-cli-${ADVPP_VERSION}-${ADVPP_ARCH}.tar.gz"
+echo "Baixando: $ARQ (release v${ADVPP_VERSION}, repo peder1981/X-Polio)"
 TMP_ADVPP="$(mktemp -d)"
-curl -fsSL "$RELEASE_URL" -o "$TMP_ADVPP/advpp-cli.tar.gz"
-tar xzf "$TMP_ADVPP/advpp-cli.tar.gz" -C "$TMP_ADVPP"
+# O repositório X-Polio é privado: baixa via gh autenticado ou GH_TOKEN.
+if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
+    gh release download "v${ADVPP_VERSION}" -R peder1981/X-Polio \
+        -p "$ARQ" -O "$TMP_ADVPP/x-polio-cli.tar.gz" --clobber
+else
+    : "${GH_TOKEN:?defina GH_TOKEN ou autentique o gh (repositório privado)}"
+    curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
+        "https://github.com/peder1981/X-Polio/releases/download/v${ADVPP_VERSION}/$ARQ" \
+        -o "$TMP_ADVPP/x-polio-cli.tar.gz"
+fi
+tar xzf "$TMP_ADVPP/x-polio-cli.tar.gz" -C "$TMP_ADVPP"
 mkdir -p /opt/advpp
 install -m 755 "$TMP_ADVPP/advplc" /opt/advpp/advplc
 rm -rf "$TMP_ADVPP"

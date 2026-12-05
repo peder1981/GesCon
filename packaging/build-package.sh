@@ -3,8 +3,8 @@
 #   dist/GesCon-<versão>-<plataforma>.tar.gz|.zip  (GesCon + advplc + app/)
 #   dist/gescon-setup-<versão>.exe                 (instalador Windows, se houver makensis)
 #
-# O advplc vem da release do AdvPP fixada em ADVPP_VERSION (pacote
-# advpp-cli, sem GUI). Uso: packaging/build-package.sh [versão]
+# O advplc vem da release do X-Polio fixada em ADVPP_VERSION (pacote
+# x-polio-cli, sem GUI). Uso: packaging/build-package.sh [versão]
 set -e
 cd "$(dirname "$0")/.."
 RAIZ=$(pwd)
@@ -27,9 +27,15 @@ for PLAT in linux-amd64 windows-amd64 darwin-arm64; do
     (cd packaging/launcher && CGO_ENABLED=0 GOOS=$GOOS GOARCH=$GOARCH go build -trimpath -ldflags "$LDF" -o "$P/GesCon$EXT" .)
 
     # advplc da release fixada
-    ARQ="advpp-cli-$ADVPP-$PLAT.tar.gz"; [ "$GOOS" = windows ] && ARQ="advpp-cli-$ADVPP-$PLAT.zip"
+    ARQ="x-polio-cli-$ADVPP-$PLAT.tar.gz"; [ "$GOOS" = windows ] && ARQ="x-polio-cli-$ADVPP-$PLAT.zip"
     if [ ! -f "$TMP/$ARQ" ]; then
-        curl -fsSL "https://github.com/peder1981/AdvPP/releases/download/v$ADVPP/$ARQ" -o "$TMP/$ARQ"
+        # Repositório privado: gh autenticado ou GH_TOKEN no ambiente.
+        if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
+            gh release download "v$ADVPP" -R peder1981/X-Polio -p "$ARQ" -O "$TMP/$ARQ" --clobber
+        else
+            curl -fsSL -H "Authorization: Bearer ${GH_TOKEN:?defina GH_TOKEN ou autentique o gh (repo privado)}" \
+                "https://github.com/peder1981/X-Polio/releases/download/v$ADVPP/$ARQ" -o "$TMP/$ARQ"
+        fi
     fi
     mkdir -p "$TMP/cli-$PLAT"
     case "$ARQ" in

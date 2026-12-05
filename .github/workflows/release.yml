@@ -21,7 +21,7 @@ jobs:
           go-version-file: packaging/launcher/go.mod
 
       # A interface do GesCon é web (X-Polio, `advplc serve`): o pacote leva o
-      # advplc da release do AdvPP fixada em ADVPP_VERSION (pacote advpp-cli),
+      # advplc da release do X-Polio fixada em ADVPP_VERSION (pacote x-polio-cli),
       # os fontes e o iniciador (packaging/launcher), que sobe o servidor em
       # 127.0.0.1 e abre o navegador. O instalador Windows é NSIS, por usuário.
       - name: Ferramentas de empacotamento
