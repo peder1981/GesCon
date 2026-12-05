@@ -110,3 +110,7 @@ Sem `GESCON_SMTP_HOST`, nada é enviado.
 O GesCon é testado em campo por **Wilson Kraft**, cujos relatórios de QA
 (`Wilson/`, resumidos no [CHANGELOG](CHANGELOG.md)) motivaram as versões
 1.0.x–1.2.x. Obrigado, Wilson.
+
+## Licença
+
+Este projeto está licenciado sob a GNU Affero General Public License v3.0 (AGPLv3) — veja o arquivo [LICENSE](LICENSE).
