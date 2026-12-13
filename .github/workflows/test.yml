@@ -46,7 +46,7 @@ jobs:
       - name: Checkout AdvPP (compilador)
         uses: actions/checkout@v4
         with:
-          repository: peder1981/AdvPP
+          repository: peder1981/X-Polio
           ref: ${{ steps.advpp.outputs.versao }}
           path: AdvPP
 
