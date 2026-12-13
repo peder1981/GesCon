@@ -76,3 +76,4 @@ Return 1
 #include "../src/db.prw"
 #include "../src/usuarios.prw"
 #include "../src/portal.prw"
+#include "../src/auth-primitives.prw"
