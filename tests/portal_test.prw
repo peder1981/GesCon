@@ -88,3 +88,4 @@ Return 1
 #include "../src/usuarios.prw"
 #include "../src/portal.prw"
 #include "../src/consultas.prw"
+#include "../src/auth-primitives.prw"

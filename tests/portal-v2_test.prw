@@ -1232,3 +1232,4 @@ Return .T.
 #include "../src/contabil.prw"
 #include "../src/portal.prw"
 #include "../src/portal-v2.prw"
+#include "../src/auth-primitives.prw"

@@ -164,3 +164,4 @@ Return 1
 #include "../src/relatorios.prw"
 #include "../src/consultas.prw"
 #include "../src/operacoes.prw"
+#include "../src/auth-primitives.prw"
