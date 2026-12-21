@@ -103,7 +103,8 @@ User Function RunBoletoTests()
     // Vencimento gravado pelo Fechamento (AAAA-MM-DD) e lido certo
     nFalhas += Confere("vencimento AAAA-MM-DD", DToS(GcBoletoDataVenc("2026-12-10")), "20261210")
     nFalhas += Confere("vencimento AAAAMMDD", DToS(GcBoletoDataVenc("20261210")), "20261210")
-    nFalhas += Confere("vencimento invalido", DToS(GcBoletoDataVenc("2026-13-40")), "")
+    // data vazia: DToS dela devolve 8 espacos (como no Protheus), por isso Empty()
+    nFalhas += Confere("vencimento invalido", Empty(GcBoletoDataVenc("2026-13-40")), .T.)
 
     If nFalhas == 0
         ConOut("boleto: todos os casos ok")
