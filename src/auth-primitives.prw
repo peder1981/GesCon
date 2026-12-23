@@ -37,16 +37,16 @@ User Function GcValidarToken(cToken as character) as object
     oToken := JsonObject():new()
 
     If Empty(cToken)
-        oToken:ativo := .F.
-        oToken:expirado := .T.
+        oToken["ativo"] := .F.
+        oToken["expirado"] := .T.
         Return oToken
     EndIf
 
     // Camada pos-quantica primeiro: assinatura ML-DSA adulterada morre
     // sem I/O de banco (modo via GESCON_PQ_MODE, ver GcTokenPQValido).
     If !GcTokenPQValido(cToken)
-        oToken:ativo := .F.
-        oToken:expirado := .T.
+        oToken["ativo"] := .F.
+        oToken["expirado"] := .T.
         Return oToken
     EndIf
 
@@ -58,8 +58,8 @@ User Function GcValidarToken(cToken as character) as object
         "FROM GCT_TOKEN WHERE TOKEN = '" + GcSqlLit(cToken) + "' AND D_E_L_E_T_ = ' '")
 
     If Len(aResult) == 0
-        oToken:ativo := .F.
-        oToken:expirado := .T.
+        oToken["ativo"] := .F.
+        oToken["expirado"] := .T.
         Return oToken
     EndIf
 
@@ -72,11 +72,11 @@ User Function GcValidarToken(cToken as character) as object
         cPerfil := "CONDOMINO"
     EndIf
 
-    oToken:ativo := !lUsado .And. !lExpirado
-    oToken:expirado := lExpirado
-    oToken:perfil := cPerfil
-    oToken:usuario := aResult[1]:USR_LOGIN
-    oToken:unidades_permitidas := {aResult[1]:UNI_CODIGO}
+    oToken["ativo"] := !lUsado .And. !lExpirado
+    oToken["expirado"] := lExpirado
+    oToken["perfil"] := cPerfil
+    oToken["usuario"] := aResult[1]:USR_LOGIN
+    oToken["unidades_permitidas"] := {aResult[1]:UNI_CODIGO}
 Return oToken
 
 /*/{Protheus.doc} GcValidarLoginPortal
@@ -131,9 +131,9 @@ User Function GcValidarLoginPortal(cUsername as character, cPassword as characte
         "'" + GcSqlLit(cCriadoIso) + "', '" + GcSqlLit(cValidoIso) + "', 0, '" + GcSqlLit(cPerfil) + "', '" + GcSqlLit(FWxFilial('GCT_TOKEN')) + "')")
 
     oResult := JsonObject():new()
-    oResult:token := cToken
-    oResult:perfil := cPerfil
-    oResult:unidades_permitidas := {"000"}
+    oResult["token"] := cToken
+    oResult["perfil"] := cPerfil
+    oResult["unidades_permitidas"] := {"000"}
 Return oResult
 
 /*/{Protheus.doc} GcInvalidarToken
